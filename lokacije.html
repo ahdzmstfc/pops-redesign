@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="images/favicon.png" sizes="32x32">
+  <link rel="icon" href="images/favicon.png" sizes="192x192">
+  <title>Pop's – Lokacije</title>
+  <style>
+    @font-face {
+      font-family: 'Special Gothic';
+      src: url('fonts/SpecialGothic-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Special Gothic Expanded One';
+      src: url('fonts/SpecialGothicExpandedOne-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f4f4f4;
+      --text: #222222;
+      --container: 810px;
+      --nav-top: 110px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Special Gothic', Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100%;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .bg-shape {
+      position: absolute;
+      opacity: 0.025;
+      pointer-events: none;
+      user-select: none;
+      z-index: -1;
+      object-fit: contain;
+      width: auto;
+      height: auto;
+      filter: grayscale(1);
+    }
+
+    .bg-taco {
+      width: 480px;
+      top: -70px;
+      left: -110px;
+      transform: rotate(-12deg);
+    }
+
+    .bg-pizza {
+      width: 600px;
+      top: -90px;
+      right: -140px;
+      transform: rotate(10deg);
+    }
+
+    .bg-burger {
+      width: 660px;
+      bottom: -140px;
+      left: -160px;
+      top: auto;
+      transform: rotate(8deg);
+    }
+
+    .bg-fries {
+      width: 660px;
+      bottom: -140px;
+      right: -140px;
+      top: auto;
+      transform: rotate(-10deg);
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 120px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding-top: var(--nav-top);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+    }
+
+    .logo {
+      width: 130px;
+      height: 70px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .image-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      margin-left: auto;
+      justify-content: flex-end;
+      list-style: none;
+      font-size: 18px;
+      font-weight: 700;
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.72;
+      transform: translateY(-1px);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+      opacity: 0.28;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+  main {
+      padding-top: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .map-wrapper {
+      width: 100%;
+      max-width: 900px;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 500px;
+      border: 0;
+      display: block;
+    }
+
+
+    footer {
+      padding-top: 40px;
+      padding-bottom: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      width: 100px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .copyright {
+      font-size: 14px;
+      color: #1f1f1f;
+    }
+
+    @media (max-width: 980px) {
+      .container {
+        width: min(100% - 40px, 1120px);
+      }
+
+      header {
+        padding-top: 48px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .nav-links {
+        margin-left: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      main {
+        padding-top: 56px;
+        padding-bottom: 160px;
+      }
+
+      .about-inner,
+      .about-copy {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .about-title {
+        font-size: 26px;
+      }
+
+      .about-copy {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <img id="bgTaco" class="bg-shape bg-taco" src="" alt="" aria-hidden="true" />
+    <img id="bgPizza" class="bg-shape bg-pizza" src="" alt="" aria-hidden="true" />
+    <img id="bgBurger" class="bg-shape bg-burger" src="" alt="" aria-hidden="true" />
+    <img id="bgFries" class="bg-shape bg-fries" src="" alt="" aria-hidden="true" />
+
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <a href="index.html" class="logo" aria-label="Pop's logo">
+            <img id="logoImg" class="image-cover" src="" alt="Pop's logo" />
+          </a>
+
+        <ul class="nav-links">
+        <li><a href="o-nama.html">O nama</a></li>
+        <li><a href="lokacije.html" class="active">Lokacije</a></li>
+        <li><a href="karijere.html">Karijere</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="map-wrapper">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d182059.35215257245!2d18.50687233602554!3d44.52176125423794!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1spops!5e0!3m2!1shr!2sba!4v1776886765906!5m2!1shr!2sba" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </main>
+
+  <script>
+    const images = {
+      logo: "images/logo.png",
+      footerLogo: "images/logo.png",
+
+      bgTaco: "images/bg-wrap.png",
+      bgPizza: "images/bg-pizza.png",
+      bgBurger: "images/bg-burger.png",
+      bgFries: "images/bg-fries.png"
+    };
+
+    document.getElementById('logoImg').src = images.logo;
+    document.getElementById('bgTaco').src = images.bgTaco;
+    document.getElementById('bgPizza').src = images.bgPizza;
+    document.getElementById('bgBurger').src = images.bgBurger;
+    document.getElementById('bgFries').src = images.bgFries;
+  </script>
+</body>
+</html>

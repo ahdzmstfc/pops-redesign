@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="images/favicon.png" sizes="32x32">
+  <link rel="icon" href="images/favicon.png" sizes="192x192">
+  <title>Pop's</title>
+  <style>
+    /* ===== FONTS ===== */
+    @font-face {
+      font-family: 'Special Gothic';
+      src: url('fonts/SpecialGothic-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Special Gothic Expanded One';
+      src: url('fonts/SpecialGothicExpandedOne-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f4f4f4;
+      --text: #222222;
+      --muted: #8d8d8d;
+      --line: #d6d6d6;
+      --yellow: #f3c533;
+      --yellow-dark: #d9ab17;
+      --container: 810px;
+      --nav-top: 110px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Special Gothic', Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* Decorative background images */
+    .bg-shape {
+      position: absolute;
+      opacity: 0.025; /* ultra subtle texture */ /* slightly lighter */
+      pointer-events: none;
+      user-select: none;
+      z-index: -1;
+      object-fit: contain;
+      width: auto;
+      height: auto;
+      filter: grayscale(1);
+    }
+
+    .bg-taco {
+      width: 480px;
+      top: -70px;
+      left: -110px;
+      transform: rotate(-12deg);
+    }
+
+    .bg-pizza {
+      width: 600px;
+      top: -90px;
+      right: -140px;
+      transform: rotate(10deg);
+    }
+
+    .bg-burger {
+      width: 660px;
+      bottom: -140px;
+      left: -160px;
+      top: auto;
+      transform: rotate(8deg);
+    }
+
+    .bg-fries {
+      width: 660px;
+      bottom: -140px;
+      right: -140px;
+      top: auto;
+      transform: rotate(-10deg);
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 120px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding-top: var(--nav-top);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+    }
+
+    .logo {
+      width: 130px;
+      height: 70px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .image-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .image-cover-fill {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      margin-left: auto;
+      justify-content: flex-end;
+      list-style: none;
+      font-size: 18px;
+      font-weight: 700;
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.72;
+      transform: translateY(-1px);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+      opacity: 0.28;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    main {
+      padding-top: 96px;
+      padding-bottom: 90px;
+    }
+
+    .section-title,
+    .promo-title {
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+      font-size: 33px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .categories {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .categories-inner {
+      width: 810px;
+    }
+
+    .cards-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 72px;
+      row-gap: 28px;
+    }
+
+    .food-card {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      align-items: center;
+      column-gap: 18px;
+      min-height: 86px;
+      text-decoration: none;
+      border-radius: 18px;
+      padding: 10px 12px;
+      transition: transform 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .food-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.38);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
+    }
+
+    .food-card-media {
+      width: 112px;
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s ease, filter 0.35s ease;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .food-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+.food-card:hover .food-card-media {
+      transform: rotate(-5deg) scale(1.07) translateY(-1px);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.08));
+    }
+
+    .food-card-content h3 {
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+      font-size: 24px;
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .food-card-content p {
+      font-size: 14px;
+      line-height: 1.38;
+      color: #2d2d2d;
+      max-width: 330px;
+    }
+
+    .lower-row {
+      width: 810px;
+      margin-top: 96px;
+      display: grid;
+      grid-template-columns: 458px 1fr;
+      column-gap: 42px;
+      align-items: center;
+    }
+
+    .double-banners {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      width: 458px;
+      align-items: center;
+    }
+
+    .banner-slot {
+      position: relative;
+      height: 132px;
+      width: 100%;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .banner-image {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      width: 100%;
+      border-radius: 2px;
+      object-fit: cover;
+      display: block;
+      transition: opacity 1.1s ease;
+    }
+
+    .banner-image.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .banner-image.is-visible {
+      opacity: 1;
+    }
+
+.newsletter {
+      padding-top: 0;
+      align-self: center;
+    }
+
+    .newsletter p {
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 1.35;
+      color: #2c2c2c;
+      white-space: nowrap;
+    }
+
+    .newsletter-form {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .newsletter-form input {
+      width: 214px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid #cfcfcf;
+      background: #efefef;
+      padding: 0 14px;
+      font-size: 12px;
+      color: #222;
+      outline: none;
+    }
+
+    .newsletter-form input::placeholder {
+      color: #6f6f6f;
+    }
+
+    .newsletter-form button {
+      height: 44px;
+      min-width: 120px;
+      border: 1px solid var(--yellow-dark);
+      border-radius: 10px;
+      background: var(--yellow);
+      color: #111;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+      white-space: nowrap;
+      padding: 0 20px;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 14px rgba(217, 171, 23, 0.18);
+    }
+
+    .newsletter-form button:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.98);
+      box-shadow: 0 10px 20px rgba(217, 171, 23, 0.22);
+    }
+
+    .newsletter-form input:focus {
+      border-color: #d9ab17;
+      box-shadow: 0 0 0 4px rgba(243, 197, 51, 0.14);
+    }
+
+    footer {
+      padding-top: 110px;
+      padding-bottom: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      width: 100px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .copyright {
+      font-size: 14px;
+      color: #1f1f1f;
+    }
+
+    .page { overflow: hidden; }
+
+    @media (max-width: 1260px) {
+      .nav-links {
+        margin-left: 220px;
+      }
+
+      .categories-inner,
+      .lower-row {
+        width: 100%;
+      }
+
+      .lower-row {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .double-banners {
+        width: 100%;
+        max-width: 406px;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .container {
+        width: min(100% - 40px, 1120px);
+      }
+
+      header {
+        padding-top: 48px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .nav-links {
+        margin-left: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      main {
+        padding-top: 56px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        row-gap: 24px;
+      }
+
+      .double-banners {
+        grid-template-columns: 1fr;
+      }
+
+      .newsletter-form {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section-title,
+      .promo-title {
+        font-size: 26px;
+      }
+
+      .food-card {
+        grid-template-columns: 90px 1fr;
+      }
+
+      .food-card-media {
+        width: 90px;
+        height: 74px;
+      }
+
+      .food-card-content h3 {
+        font-size: 21px;
+      }
+
+      .food-card-content p,
+      .newsletter p,
+      .copyright {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= IMAGE PATHS (CHANGE HERE) =================
+       Just replace paths below with your real images
+
+       Logo: images/logo.png
+       Footer logo: images/footer-logo.png
+
+       Backgrounds:
+       images/bg-taco.png
+       images/bg-pizza.png
+       images/bg-burger.png
+       images/bg-fries.png
+
+       Category images:
+       images/burger.png
+       images/wrap.png
+       images/pizza.png
+       images/snacks.png
+
+       Banners:
+       images/banner-1.png
+       images/banner-2.png
+  =============================================================== -->
+  <div class="page">
+    <img id="bgTaco" class="bg-shape bg-taco" src="" alt="" aria-hidden="true" />
+    <img id="bgPizza" class="bg-shape bg-pizza" src="" alt="" aria-hidden="true" />
+    <img id="bgBurger" class="bg-shape bg-burger" src="" alt="" aria-hidden="true" />
+    <img id="bgFries" class="bg-shape bg-fries" src="" alt="" aria-hidden="true" />
+
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <a href="#" class="logo" aria-label="Pop's logo">
+            <img id="logoImg" class="image-cover" src="" alt="Pop's logo" />
+          </a>
+
+          <ul class="nav-links">
+            <li><a href="o-nama.html">O nama</a></li>
+            <li><a href="lokacije.html">Lokacije</a></li>
+            <li><a href="#careers">Karijere</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="categories">
+        <div class="categories-inner">
+          <h1 class="section-title">PRONAĐI FAVORIT</h1>
+
+          <div class="cards-grid">
+            <a href="meni.html#burgers" target="_blank" class="food-card">
+              <div class="food-card-media">
+                <img id="imgBurger" class="food-image" src="" alt="Burger" />
+              </div>
+              <div class="food-card-content">
+                <h3>Pop’s Burgers</h3>
+                <p>Sočno meso u toplom pecivu, uz svježu salatu i kremasti sos.</p>
+              </div>
+            </a>
+
+            <a href="meni.html#wraps" target="_blank" class="food-card">
+              <div class="food-card-media">
+                <img id="imgWrap" class="food-image" src="" alt="Wrap" />
+              </div>
+              <div class="food-card-content">
+                <h3>Pop’s Wraps</h3>
+                <p>Nježno meso u mekanoj tortilji, uz svježe povrće i ukusni sos.</p>
+              </div>
+            </a>
+
+            <a href="meni.html#pizzas" target="_blank" class="food-card">
+              <div class="food-card-media">
+                <img id="imgPizza" class="food-image" src="" alt="Pizza" />
+              </div>
+              <div class="food-card-content">
+                <h3>Pop’s Pizzas</h3>
+                <p>Hrskavo tijesto sa bogatim slojem sira, uz birane dodatke.</p>
+              </div>
+            </a>
+
+            <a href="meni.html#snacks" target="_blank" class="food-card">
+              <div class="food-card-media">
+                <img id="imgSnacks" class="food-image" src="" alt="Snacks" />
+              </div>
+              <div class="food-card-content">
+                <h3>Pop’s Snacks</h3>
+                <p>Hrskavi zalogaji savršeni za gricnuti, uz raznovrsne umake.</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="lower-row">
+            <div class="double-banners">
+              <div class="banner-slot">
+                <img id="banner1" class="banner-image is-visible" src="" alt="Banner 1" />
+                <img id="banner1Alt" class="banner-image is-hidden" src="" alt="Banner 1 alternate" />
+              </div>
+              <div class="banner-slot">
+                <img id="banner2" class="banner-image is-visible" src="" alt="Banner 2" />
+                <img id="banner2Alt" class="banner-image is-hidden" src="" alt="Banner 2 alternate" />
+              </div>
+            </div>
+
+            <div class="newsletter">
+              <h2 class="promo-title">NE PROPUSTI AKCIJE</h2>
+              <p>Budi prvi koji saznaje za popuste i kupone.</p>
+
+              <form class="newsletter-form">
+                <input type="email" placeholder="Unesi svoj e-mail" />
+                <button type="submit">PRIJAVI SE</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-logo">
+            <img id="footerLogo" class="image-cover" src="" alt="Pop's footer logo" />
+          </div>
+          <p class="copyright">© 2026 pops.ba - Sva prava zadržana</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    // ===== CHANGE IMAGE PATHS HERE ONLY =====
+    const images = {
+      logo: "images/logo.png",
+      footerLogo: "images/logo.png",
+
+      bgTaco: "images/bg-wrap.png",
+      bgPizza: "images/bg-pizza.png",
+      bgBurger: "images/bg-burger.png",
+      bgFries: "images/bg-fries.png",
+
+      burger: "images/burger.png",
+      wrap: "images/wrap.png",
+      pizza: "images/pizza.png",
+      snacks: "images/snack.png",
+
+      banner1: "images/banner1.jpg",
+      banner2: "images/banner2.jpg",
+      banner1Alt: "images/banner3.jpg",
+      banner2Alt: "images/banner4.jpg"
+    };
+
+    // apply
+    document.getElementById('logoImg').src = images.logo;
+    document.getElementById('footerLogo').src = images.footerLogo;
+
+    document.getElementById('bgTaco').src = images.bgTaco;
+    document.getElementById('bgPizza').src = images.bgPizza;
+    document.getElementById('bgBurger').src = images.bgBurger;
+    document.getElementById('bgFries').src = images.bgFries;
+
+    document.getElementById('imgBurger').src = images.burger;
+    document.getElementById('imgWrap').src = images.wrap;
+    document.getElementById('imgPizza').src = images.pizza;
+    document.getElementById('imgSnacks').src = images.snacks;
+
+    document.getElementById('banner1').src = images.banner1;
+    document.getElementById('banner2').src = images.banner2;
+    document.getElementById('banner1Alt').src = images.banner1Alt;
+    document.getElementById('banner2Alt').src = images.banner2Alt;
+
+    const bannerPairs = [
+      {
+        primary: document.getElementById('banner1'),
+        secondary: document.getElementById('banner1Alt')
+      },
+      {
+        primary: document.getElementById('banner2'),
+        secondary: document.getElementById('banner2Alt')
+      }
+    ];
+
+    let showingPrimary = true;
+
+    setInterval(() => {
+      const [left, right] = bannerPairs;
+
+      if (showingPrimary) {
+        // LEFT first
+        left.primary.classList.remove('is-visible');
+        left.primary.classList.add('is-hidden');
+        left.secondary.classList.remove('is-hidden');
+        left.secondary.classList.add('is-visible');
+
+        // RIGHT after delay
+        setTimeout(() => {
+          right.primary.classList.remove('is-visible');
+          right.primary.classList.add('is-hidden');
+          right.secondary.classList.remove('is-hidden');
+          right.secondary.classList.add('is-visible');
+        }, 1000);
+
+      } else {
+        // LEFT first
+        left.secondary.classList.remove('is-visible');
+        left.secondary.classList.add('is-hidden');
+        left.primary.classList.remove('is-hidden');
+        left.primary.classList.add('is-visible');
+
+        // RIGHT after delay
+        setTimeout(() => {
+          right.secondary.classList.remove('is-visible');
+          right.secondary.classList.add('is-hidden');
+          right.primary.classList.remove('is-hidden');
+          right.primary.classList.add('is-visible');
+        }, 1000);
+      }
+
+      showingPrimary = !showingPrimary;
+    }, 5000);
+  </script>
+</body>
+</html>

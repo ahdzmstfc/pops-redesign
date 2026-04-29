@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="images/favicon.png" sizes="32x32">
+  <link rel="icon" href="images/favicon.png" sizes="192x192">
+  <title>Pop's – Karijere</title>
+
+  <style>
+    @font-face {
+      font-family: 'Special Gothic';
+      src: url('fonts/SpecialGothic-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Special Gothic Expanded One';
+      src: url('fonts/SpecialGothicExpandedOne-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f4f4f4;
+      --text: #222222;
+      --container: 810px;
+      --nav-top: 110px;
+      --yellow: #f3c533;
+      --yellow-dark: #d9ab17;
+      --field-border: #d7d7d7;
+      --field-bg: #f7f7f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Special Gothic', Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      position: relative;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .bg-shape {
+      position: absolute;
+      opacity: 0.025;
+      pointer-events: none;
+      user-select: none;
+      z-index: -1;
+      object-fit: contain;
+      width: auto;
+      height: auto;
+      filter: grayscale(1);
+    }
+
+    .bg-taco {
+      width: 480px;
+      top: -70px;
+      left: -110px;
+      transform: rotate(-12deg);
+    }
+
+    .bg-pizza {
+      width: 600px;
+      top: -90px;
+      right: -140px;
+      transform: rotate(10deg);
+    }
+
+    .bg-burger {
+      width: 660px;
+      bottom: -140px;
+      left: -160px;
+      top: auto;
+      transform: rotate(8deg);
+    }
+
+    .bg-fries {
+      width: 660px;
+      bottom: -140px;
+      right: -140px;
+      top: auto;
+      transform: rotate(-10deg);
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 120px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding-top: var(--nav-top);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+    }
+
+    .logo {
+      width: 130px;
+      height: 70px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .image-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      margin-left: auto;
+      justify-content: flex-end;
+      list-style: none;
+      font-size: 18px;
+      font-weight: 700;
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.72;
+      transform: translateY(-1px);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+      opacity: 0.28;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    main {
+      padding-top: 96px;
+      padding-bottom: 90px;
+    }
+
+    .career-section {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .career-inner {
+      width: 810px;
+    }
+
+    .career-title {
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+      font-size: 33px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 34px;
+    }
+
+    .career-copy {
+      max-width: 760px;
+      font-family: 'Special Gothic', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: #262626;
+      margin-bottom: 34px;
+    }
+
+    .career-form {
+      width: 100%;
+      max-width: 776px;
+    }
+
+    .career-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+      align-items: start;
+    }
+
+    .field,
+    .select-field,
+    .message-field,
+    .upload-trigger {
+      width: 100%;
+      border: 1px solid var(--field-border);
+      background: var(--field-bg);
+      border-radius: 8px;
+      color: #2a2a2a;
+      outline: none;
+      font-family: 'Special Gothic', Arial, sans-serif;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .field,
+    .select-field,
+    .upload-trigger {
+      height: 36px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+
+    .field::placeholder,
+    .message-field::placeholder {
+      color: #5f5f5f;
+      font-family: 'Special Gothic', Arial, sans-serif;
+    }
+
+    .select-wrap,
+    .upload-wrap {
+      position: relative;
+    }
+
+    .select-field {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      cursor: pointer;
+      padding-right: 34px;
+    }
+
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-right: 1.8px solid #5a5a5a;
+      border-bottom: 1.8px solid #5a5a5a;
+      transform: translateY(-65%) rotate(45deg);
+      pointer-events: none;
+    }
+
+    .upload-wrap {
+      width: 100%;
+    }
+
+    .upload-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-trigger span {
+      font-family: 'Special Gothic', Arial, sans-serif;
+      font-size: 12px;
+      color: #2a2a2a;
+    }
+
+    .upload-trigger svg {
+      flex: 0 0 auto;
+      opacity: 0.82;
+    }
+
+    .upload-trigger input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .message-field {
+      margin-top: 15px;
+      min-height: 165px;
+      resize: vertical;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .field:focus,
+    .select-field:focus,
+    .message-field:focus,
+    .upload-trigger:focus-within {
+      border-color: #d9ab17;
+      box-shadow: 0 0 0 4px rgba(243, 197, 51, 0.12);
+      background: #fbfbfb;
+    }
+
+    .submit-btn {
+      margin-top: 14px;
+      height: 36px;
+      min-width: 98px;
+      border: 1px solid var(--yellow-dark);
+      border-radius: 8px;
+      background: var(--yellow);
+      color: #111;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+      padding: 0 18px;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 14px rgba(217, 171, 23, 0.18);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.98);
+      box-shadow: 0 10px 20px rgba(217, 171, 23, 0.22);
+    }
+
+    .success-modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+      z-index: 50;
+    }
+
+    .success-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .success-card {
+      width: min(100%, 430px);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px 22px 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      text-align: center;
+    }
+
+    .success-card h3 {
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+      font-size: 22px;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .success-card p {
+      font-family: 'Special Gothic', Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #313131;
+    }
+
+    .success-close {
+      margin-top: 18px;
+      height: 38px;
+      min-width: 110px;
+      border: 1px solid var(--yellow-dark);
+      border-radius: 8px;
+      background: var(--yellow);
+      color: #111;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+      padding: 0 18px;
+      cursor: pointer;
+    }
+
+    footer {
+      padding-top: 16px;
+      padding-bottom: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      width: 100px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .copyright {
+      font-family: 'Special Gothic', Arial, sans-serif;
+      font-size: 14px;
+      color: #1f1f1f;
+    }
+
+    @media (max-width: 980px) {
+      .container {
+        width: min(100% - 40px, 1120px);
+      }
+
+      header {
+        padding-top: 48px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .nav-links {
+        margin-left: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      main {
+        padding-top: 56px;
+        padding-bottom: 70px;
+      }
+
+      .career-inner,
+      .career-copy,
+      .career-form {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .career-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .career-title {
+        font-size: 26px;
+      }
+
+      .career-copy {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .career-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <img id="bgTaco" class="bg-shape bg-taco" src="" alt="" aria-hidden="true" />
+    <img id="bgPizza" class="bg-shape bg-pizza" src="" alt="" aria-hidden="true" />
+    <img id="bgBurger" class="bg-shape bg-burger" src="" alt="" aria-hidden="true" />
+    <img id="bgFries" class="bg-shape bg-fries" src="" alt="" aria-hidden="true" />
+
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <a href="index.html" class="logo" aria-label="Pop's logo">
+            <img id="logoImg" class="image-cover" src="" alt="Pop's logo" />
+          </a>
+
+          <ul class="nav-links">
+            <li><a href="o-nama.html">O nama</a></li>
+            <li><a href="lokacije.html">Lokacije</a></li>
+            <li><a href="karijere.html" class="active">Karijere</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="career-section">
+        <div class="career-inner">
+          <h1 class="career-title">KARIJERE</h1>
+
+          <div class="career-copy">
+            <p>Tražimo motivisane ljude koji žele rasti zajedno s nama. Ako voliš dinamično okruženje, timski rad i kvalitetnu hranu, Pop’s je pravo mjesto za tebe. Pridruži se timu i postani dio priče koja stalno napreduje.</p>
+          </div>
+
+          <form class="career-form" id="careerForm">
+            <div class="career-grid">
+              <input class="field" type="text" name="ime_prezime" placeholder="Ime i prezime" required />
+              <input class="field" type="email" name="email" placeholder="E-mail" required />
+              <input class="field" type="tel" name="telefon" placeholder="Kontakt telefon" required />
+              <input class="field" type="text" name="grad" placeholder="Grad" required />
+
+              <div class="select-wrap">
+                <select class="select-field" name="obrazovanje" required>
+                  <option selected disabled value="">Stepen obrazovanja</option>
+                  <option>Srednja škola</option>
+                  <option>Viša škola</option>
+                  <option>Fakultet</option>
+                  <option>Ostalo</option>
+                </select>
+              </div>
+
+              <div class="select-wrap">
+                <select class="select-field" name="lokacija" required>
+                  <option selected disabled value="">Lokacija prijave</option>
+                  <option>Tuzla</option>
+                  <option>Gračanica</option>
+                  <option>Doboj</option>
+                  <option>Usora</option>
+                  <option>Modriča</option>
+
+                </select>
+              </div>
+
+              <div class="select-wrap">
+                <select class="select-field" name="pozicija" required>
+                  <option selected disabled value="">Pozicija prijave</option>
+                  <option>Radnik na kasi</option>
+                  <option>Rad u kuhinji</option>
+                  <option>Dostavljač</option>
+                  <option>Menadžer smjene</option>
+                </select>
+              </div>
+
+              <div class="upload-wrap">
+                <label class="upload-trigger">
+                  <span id="fileLabel">Otpremi datoteku</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 16V4M12 4L7.5 8.5M12 4l4.5 4.5M5 14.5V18a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <input type="file" name="cv" id="cvFile" />
+                </label>
+              </div>
+            </div>
+
+            <textarea class="message-field" name="motivaciono_pismo" placeholder="Više informacija/motivaciono pismo" required></textarea>
+
+            <button class="submit-btn" type="submit">PODNESI</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div class="success-modal" id="successModal" aria-hidden="true">
+      <div class="success-card" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+        <h3 id="successTitle">Aplikacija je zaprimljena</h3>
+        <p>Hvala na prijavi. Uspješno smo zaprimili vašu aplikaciju i kontaktirat ćemo Vas uskoro.</p>
+        <button type="button" class="success-close" id="successClose">U REDU</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const images = {
+      logo: "images/logo.png",
+      bgTaco: "images/bg-wrap.png",
+      bgPizza: "images/bg-pizza.png",
+      bgBurger: "images/bg-burger.png",
+      bgFries: "images/bg-fries.png"
+    };
+
+    const careerFormConfig = {
+      provider: "formspree",
+      formspreeEndpoint: "https://formspree.io/f/REPLACE_ME",
+      googleAppsScriptUrl: "https://script.google.com/macros/s/REPLACE_ME/exec"
+    };
+
+    document.getElementById('logoImg').src = images.logo;
+    document.getElementById('bgTaco').src = images.bgTaco;
+    document.getElementById('bgPizza').src = images.bgPizza;
+    document.getElementById('bgBurger').src = images.bgBurger;
+    document.getElementById('bgFries').src = images.bgFries;
+
+    const form = document.getElementById('careerForm');
+    const successModal = document.getElementById('successModal');
+    const successClose = document.getElementById('successClose');
+    const cvFile = document.getElementById('cvFile');
+    const fileLabel = document.getElementById('fileLabel');
+
+    cvFile.addEventListener('change', () => {
+      const fileName = cvFile.files && cvFile.files[0] ? cvFile.files[0].name : 'Otpremi datoteku';
+      fileLabel.textContent = fileName;
+    });
+
+    function openSuccessModal() {
+      successModal.classList.add('is-open');
+      successModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeSuccessModal() {
+      successModal.classList.remove('is-open');
+      successModal.setAttribute('aria-hidden', 'true');
+    }
+
+    successClose.addEventListener('click', closeSuccessModal);
+    successModal.addEventListener('click', (e) => {
+      if (e.target === successModal) closeSuccessModal();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const formData = new FormData(form);
+      let endpoint = '';
+
+      if (careerFormConfig.provider === 'formspree') {
+        endpoint = careerFormConfig.formspreeEndpoint;
+      } else if (careerFormConfig.provider === 'google_apps_script') {
+        endpoint = careerFormConfig.googleAppsScriptUrl;
+      }
+
+      if (!endpoint || endpoint.includes('REPLACE_ME')) {
+        openSuccessModal();
+        form.reset();
+        fileLabel.textContent = 'Otpremi datoteku';
+        return;
+      }
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: formData,
+          headers: careerFormConfig.provider === 'formspree'
+            ? { 'Accept': 'application/json' }
+            : undefined
+        });
+
+        if (!response.ok) throw new Error('Submission failed');
+
+        openSuccessModal();
+        form.reset();
+        fileLabel.textContent = 'Otpremi datoteku';
+      } catch (error) {
+        alert('Došlo je do greške pri slanju prijave. Pokušajte ponovo.');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="images/favicon.png" sizes="32x32">
+  <link rel="icon" href="images/favicon.png" sizes="192x192">
+  <title>Pop's – Meni</title>
+
+  <style>
+    @font-face {
+      font-family: 'Special Gothic';
+      src: url('fonts/SpecialGothic-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Special Gothic Expanded One';
+      src: url('fonts/SpecialGothicExpandedOne-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f4f4f4;
+      --text: #222222;
+      --container: 810px;
+      --nav-top: 110px;
+      --yellow: #f3c533;
+      --yellow-dark: #d9ab17;
+      --card-bg: rgba(255,255,255,0.34);
+      --card-border: #e1e1e1;
+      --muted: #5f5f5f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Special Gothic', Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      position: relative;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .bg-shape {
+      position: absolute;
+      opacity: 0.025;
+      pointer-events: none;
+      user-select: none;
+      z-index: -1;
+      object-fit: contain;
+      width: auto;
+      height: auto;
+      filter: grayscale(1);
+    }
+
+    .bg-taco {
+      width: 480px;
+      top: -70px;
+      left: -110px;
+      transform: rotate(-12deg);
+    }
+
+    .bg-pizza {
+      width: 600px;
+      top: -90px;
+      right: -140px;
+      transform: rotate(10deg);
+    }
+
+    .bg-burger {
+      width: 660px;
+      bottom: -140px;
+      left: -160px;
+      top: auto;
+      transform: rotate(8deg);
+    }
+
+    .bg-fries {
+      width: 660px;
+      bottom: -140px;
+      right: -140px;
+      top: auto;
+      transform: rotate(-10deg);
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 120px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding-top: var(--nav-top);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+    }
+
+    .logo {
+      width: 130px;
+      height: 70px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .image-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      margin-left: auto;
+      justify-content: flex-end;
+      list-style: none;
+      font-size: 18px;
+      font-weight: 700;
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.72;
+      transform: translateY(-1px);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+      opacity: 0.28;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    main {
+      padding-top: 92px;
+      padding-bottom: 60px;
+    }
+
+    .menu-section {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .menu-inner {
+      width: 810px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 54px;
+      row-gap: 42px;
+      align-items: start;
+    }
+
+    .category-block {
+      min-width: 0;
+    }
+
+    .category-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .category-title {
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .category-line {
+      width: 26px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--yellow);
+      flex: 0 0 auto;
+      transform: translateY(2px);
+    }
+
+    .category-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 8px 4px 10px;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: #d6d6d6 transparent;
+    }
+
+    .category-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .category-scroll::-webkit-scrollbar-thumb {
+      background: #d6d6d6;
+      border-radius: 999px;
+    }
+
+    .category-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .menu-card {
+      flex: 0 0 110px;
+      text-align: center;
+      border-radius: 18px;
+      padding: 10px 8px 12px;
+      background: transparent;
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      background: var(--card-bg);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+    }
+
+    .menu-card-image {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 10px;
+      object-fit: contain;
+      transition: transform 0.28s ease, filter 0.28s ease;
+      will-change: transform;
+    }
+
+    .menu-card:hover .menu-card-image {
+      transform: scale(1.06) rotate(-3deg);
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.08));
+    }
+
+    .menu-card-title {
+      font-size: 14px;
+      line-height: 1.28;
+      color: #2a2a2a;
+      max-width: 100px;
+      margin: 0 auto;
+      min-height: 36px;
+    }
+
+    .menu-card-price {
+      margin-top: 6px;
+      font-family: 'Special Gothic Expanded One', Arial, sans-serif;
+      font-size: 13px;
+      color: #262626;
+      opacity: 0.92;
+    }
+
+    .menu-empty {
+      padding-top: 4px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .scroll-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #6a6a6a;
+      opacity: 0.9;
+    }
+
+    .category-block {
+    border-radius: 18px;
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    padding: 10px 12px;
+    }
+
+    .category-block.highlight {
+    background: rgba(243, 197, 51, 0.08);
+    box-shadow: 0 0 0 1px rgba(243, 197, 51, 0.22);
+    }
+
+    @media (max-width: 980px) {
+      .container {
+        width: min(100% - 40px, 1120px);
+      }
+
+      header {
+        padding-top: 48px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .nav-links {
+        margin-left: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      main {
+        padding-top: 56px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+        row-gap: 34px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .category-title {
+        font-size: 24px;
+      }
+
+      .menu-card {
+        flex-basis: 102px;
+      }
+
+      .menu-card-image {
+        width: 80px;
+        height: 80px;
+      }
+
+      .menu-card-title {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <img id="bgTaco" class="bg-shape bg-taco" src="" alt="" aria-hidden="true" />
+    <img id="bgPizza" class="bg-shape bg-pizza" src="" alt="" aria-hidden="true" />
+    <img id="bgBurger" class="bg-shape bg-burger" src="" alt="" aria-hidden="true" />
+    <img id="bgFries" class="bg-shape bg-fries" src="" alt="" aria-hidden="true" />
+
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <a href="index.html" class="logo" aria-label="Pop's logo">
+            <img id="logoImg" class="image-cover" src="" alt="Pop's logo" />
+          </a>
+
+          <ul class="nav-links">
+            <li><a href="o-nama.html">O nama</a></li>
+            <li><a href="lokacije.html">Lokacije</a></li>
+            <li><a href="karijere.html">Karijere</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="menu-section">
+        <div class="menu-inner">
+          <div class="menu-grid">
+
+            <section class="category-block">
+              <div class="category-head">
+                <h2 class="category-title">Pop’s Deals</h2>
+                <span class="category-line"></span>
+              </div>
+              <div class="category-scroll">
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/chicken_meni.png" alt="Chicken Burger Meni 2x" />
+                  <div class="menu-card-title">2x Chicken Burger Meni</div>
+                </article>
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/grand_meni.png" alt="Double Meni" />
+                  <div class="menu-card-title">Grand Burger Meni</div>
+                </article>
+              </div>
+            </section>
+
+            <section class="category-block" id="burgers">
+              <div class="category-head">
+                <h2 class="category-title">Pop’s Burgers</h2>
+                <span class="category-line"></span>
+              </div>
+              <div class="category-scroll">
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/burger.png" alt="Veggie Burger" />
+                  <div class="menu-card-title">Chicken Burger</div>
+                </article>
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/grand.png" alt="Grand Burger Spicy" />
+                  <div class="menu-card-title">Grand Burger Spicy</div>
+                </article>
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/grand.png" alt="Grand Burger Spicy" />
+                  <div class="menu-card-title">Grand Burger Cheese</div>
+                </article>
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/veggie.png" alt="Grand Burger Cheese" />
+                  <div class="menu-card-title">Veggie Burger</div>
+                </article>
+
+              </div>
+              <div class="scroll-hint">Prevuci lijevo ili desno za više proizvoda.</div>
+            </section>
+
+            <section class="category-block" id="wraps">
+              <div class="category-head">
+                <h2 class="category-title">Pop’s Wraps</h2>
+                <span class="category-line"></span>
+              </div>
+              <div class="category-scroll">
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/wrap.png" alt="Wrap Grill Chicken" />
+                  <div class="menu-card-title">Wrap Grill Chicken</div>
+                </article>
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/wrap.png" alt="Wrap Beef" />
+                  <div class="menu-card-title">Wrap Beef</div>
+                </article>
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/wrap.png" alt="Wrap Crispy" />
+                  <div class="menu-card-title">Wrap Crispy</div>
+                </article>
+              </div>
+            </section>
+
+            <section class="category-block" id="pizzas">
+              <div class="category-head">
+                <h2 class="category-title">Pop’s Pizzas</h2>
+                <span class="category-line"></span>
+              </div>
+              <div class="category-scroll">
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/pizza.png" alt="Pizza Capricciosa" />
+                  <div class="menu-card-title">Pizza Capricciosa</div>
+                </article>
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/pizza.png" alt="Pizza Margherita" />
+                  <div class="menu-card-title">Pizza Margherita</div>
+                </article>
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/pizza.png" alt="Pizza BBQ Chicken" />
+                  <div class="menu-card-title">Pizza BBQ Chicken</div>
+                </article>
+              </div>
+            </section>
+
+            <section class="category-block" id="snacks">
+              <div class="category-head">
+                <h2 class="category-title">Pop’s Snacks</h2>
+                <span class="category-line"></span>
+              </div>
+              <div class="category-scroll">
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/chicken_sandwich.png" alt="Pomfrit" />
+                  <div class="menu-card-title">Chicken Sandwich</div>
+                </article>
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/snack.png" alt="Onion Rings" />
+                  <div class="menu-card-title">Cheddar Pomfrit</div>
+                </article>
+                <article class="menu-card">
+                  <img class="menu-card-image" src="images/onion_rings.png" alt="Chicken Nuggets" />
+                  <div class="menu-card-title">Chicken Nuggets</div>
+                </article>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script>
+  window.addEventListener('load', () => {
+    const hash = window.location.hash;
+    if (!hash) return;
+
+    const target = document.querySelector(hash);
+    if (!target) return;
+
+    const yOffset = -110; // da navbar ostane vidljiv
+    const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
+
+    window.scrollTo({
+      top: y,
+      behavior: 'smooth'
+    });
+
+    setTimeout(() => {
+      target.classList.add('highlight');
+    }, 350);
+
+    setTimeout(() => {
+      target.classList.remove('highlight');
+    }, 2600);
+  });
+</script>
+
+  <script>
+    const images = {
+      logo: "images/logo.png",
+      bgTaco: "images/bg-wrap.png",
+      bgPizza: "images/bg-pizza.png",
+      bgBurger: "images/bg-burger.png",
+      bgFries: "images/bg-fries.png"
+    };
+
+    document.getElementById('logoImg').src = images.logo;
+    document.getElementById('bgTaco').src = images.bgTaco;
+    document.getElementById('bgPizza').src = images.bgPizza;
+    document.getElementById('bgBurger').src = images.bgBurger;
+    document.getElementById('bgFries').src = images.bgFries;
+  </script>
+</body>
+</html>
